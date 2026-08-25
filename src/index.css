@@ -1,13 +1,1337 @@
-body {
+/* =====================================================
+   GLOBAL
+===================================================== */
+
+* {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+body {
+  background:
+    radial-gradient(circle at 10% 10%, #211044 0%, transparent 25%),
+    radial-gradient(circle at 90% 20%, #082c45 0%, transparent 25%),
+    radial-gradient(circle at 70% 90%, #351033 0%, transparent 25%),
+    #050509;
+
+  font-family: Arial, Helvetica, sans-serif;
+  color: white;
+}
+
+
+/* =====================================================
+   MAIN APP
+===================================================== */
+
+.app-section {
+  width: 100%;
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      135deg,
+      #060611,
+      #0b0717,
+      #07131c
+    );
+
+  display: flex;
+}
+
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.sidebar {
+  position: fixed;
+
+  width: 260px;
+  min-height: 100vh;
+
+  background:
+    linear-gradient(
+      180deg,
+      #0e0b20,
+      #070711
+    );
+
+  padding: 25px;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 35px;
+
+  border-right:
+    1px solid rgba(139, 92, 246, 0.25);
+
+  box-shadow:
+    5px 0 30px rgba(0, 0, 0, 0.5);
+
+  z-index: 1000;
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo-icon {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.spotify-icon {
+  font-size: 42px;
+
+  color: #ffffff;
+
+  filter:
+    drop-shadow(0 0 7px #00eaff)
+    drop-shadow(0 0 18px #8b5cf6);
+
+  transition: 0.4s ease;
+}
+
+.spotify-icon:hover {
+  transform:
+    rotate(-8deg)
+    scale(1.1);
+
+  filter:
+    drop-shadow(0 0 10px #00eaff)
+    drop-shadow(0 0 25px #ff4ecd);
+}
+
+.logo-icon h1 {
+  font-size: 21px;
+
+  font-weight: 800;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00eaff,
+      #8b5cf6,
+      #ff4ecd
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  transition: 0.4s;
+}
+
+.logo-icon h1:hover {
+  filter:
+    drop-shadow(0 0 10px rgba(0, 234, 255, 0.6));
+}
+
+
+/* =====================================================
+   MENU
+===================================================== */
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+
+  gap: 18px;
+
+  padding: 14px 18px;
+
+  border-radius: 14px;
+
+  cursor: pointer;
+
+  transition: 0.4s ease;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.045),
+      rgba(255, 255, 255, 0.015)
+    );
+
+  border:
+    1px solid rgba(255, 255, 255, 0.06);
+}
+
+.menu-item:hover {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(0, 234, 255, 0.14),
+      rgba(139, 92, 246, 0.18),
+      rgba(255, 78, 205, 0.12)
+    );
+
+  border-color:
+    rgba(0, 234, 255, 0.35);
+
+  transform: translateX(10px);
+
+  box-shadow:
+    0 8px 25px rgba(0, 234, 255, 0.12),
+    inset 0 0 15px rgba(139, 92, 246, 0.08);
+}
+
+.menu-item .material-icons {
+  font-size: 23px;
+
+  color: #aaaabd;
+
+  transition: 0.35s;
+}
+
+.menu-name {
+  font-size: 15px;
+
+  font-weight: 600;
+
+  color: #aaaabd;
+
+  transition: 0.35s;
+}
+
+.menu-item:hover .material-icons {
+  color: #00eaff;
+
+  transform: scale(1.15);
+
+  filter:
+    drop-shadow(0 0 7px #00eaff);
+}
+
+.menu-item:hover .menu-name {
+  color: #ffffff;
+
+  text-shadow:
+    0 0 8px rgba(0, 234, 255, 0.5);
+}
+
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.main-conent {
+  display: flex;
+
+  flex-direction: column;
+
+  padding: 10px 18px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(20, 10, 40, 0.45),
+      rgba(5, 20, 30, 0.35)
+    );
+
+  border-radius: 15px;
+
+  gap: 5px;
+}
+
+.main-conent h1 {
+  padding: 10px;
+
+  font-size: 22px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00eaff,
+      #8b5cf6,
+      #ff4ecd
+    );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.main-conent p {
+  padding: 15px 10px;
+
+  color: #b7b7c9;
+
+  transition: 0.4s;
+
+  cursor: pointer;
+}
+
+.main-conent p:hover {
+  color: #00eaff;
+
+  transform: translateX(5px);
+
+  text-shadow:
+    0 0 10px rgba(0, 234, 255, 0.5);
+}
+
+
+/* =====================================================
+   PREVIOUS / NEXT BUTTON
+===================================================== */
+
+.per-next-icon {
+  left: 280px;
+
+  position: fixed;
+
+  top: 25px;
+}
+
+.per-next-icon button {
+  padding: 12px 30px;
+
+  border: none;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00eaff,
+      #8b5cf6,
+      #ff4ecd
+    );
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.4s;
+
+  box-shadow:
+    0 0 12px rgba(0, 234, 255, 0.5),
+    0 0 30px rgba(255, 78, 205, 0.25);
+}
+
+.per-next-icon button:hover {
+  transform: scale(1.08);
+
+  box-shadow:
+    0 0 18px #00eaff,
+    0 0 35px #8b5cf6,
+    0 0 50px rgba(255, 78, 205, 0.35);
+}
+
+
+/* =====================================================
+   SUB SONG PLAYER
+===================================================== */
+
+.sub-song-plyer {
+  height: 150px;
+
+  margin-top: -22px;
+
+  width: 100%;
+
+  display: flex;
+
+  flex-direction: column;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(20, 10, 40, 0.9),
+      rgba(3, 15, 25, 0.9)
+    );
+
+  overflow: hidden;
+
+  border-radius: 15px;
+
+  border:
+    1px solid rgba(139, 92, 246, 0.15);
+
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+.sub-song-plyer img {
+  width: 100%;
+
+  object-fit: cover;
+
+  filter:
+    brightness(65%)
+    saturate(1.25)
+    contrast(1.05);
+
+  transition: 0.5s ease;
+}
+
+.sub-song-plyer:hover img {
+  filter:
+    brightness(75%)
+    saturate(1.5)
+    contrast(1.1);
+
+  transform: scale(1.03);
+}
+
+
+/* =====================================================
+   MUSIC CONTROLS
+===================================================== */
+
+.music-controls {
+  display: flex;
+
+  flex-direction: row;
+
+  gap: 20px;
+}
+
+.music-controls i {
+  font-size: 20px;
+
+  color: #aaaabd;
+
+  transition: 0.3s;
+}
+
+.music-controls i:hover {
+  color: #00eaff;
+
+  transform: scale(1.2);
+
+  filter:
+    drop-shadow(0 0 8px #00eaff);
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.search {
+  padding: 22px;
+
+  margin-left: 800px;
+}
+
+.search input {
+  padding: 15px 20px;
+
+  width: 500px;
+
+  border:
+    1px solid rgba(0, 234, 255, 0.55);
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(8, 8, 20, 0.95),
+      rgba(15, 8, 30, 0.9)
+    );
+
+  outline: none;
+
+  color: white;
+
+  box-shadow:
+    0 0 12px rgba(0, 234, 255, 0.15),
+    inset 0 0 10px rgba(139, 92, 246, 0.08);
+
+  transition: 0.4s;
+}
+
+.search input::placeholder {
+  color: #77778d;
+}
+
+.search input:hover {
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 0 18px rgba(139, 92, 246, 0.25);
+}
+
+.search input:focus {
+  border-color: #ff4ecd;
+
+  box-shadow:
+    0 0 15px rgba(0, 234, 255, 0.3),
+    0 0 30px rgba(255, 78, 205, 0.2);
+}
+
+
+/* =====================================================
+   PROFILE
+===================================================== */
+
+.profile {
+  margin-left: 480px;
+
+  margin-top: 20px;
+}
+
+.profile img {
+  width: 60px;
+
+  height: 60px;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border:
+    2px solid #00eaff;
+
+  box-shadow:
+    0 0 12px #00eaff,
+    0 0 25px #8b5cf6,
+    0 0 40px rgba(255, 78, 205, 0.4);
+
+  transition: 0.4s ease;
+}
+
+.profile img:hover {
+  transform: scale(1.08);
+
+  border-color: #ff4ecd;
+
+  box-shadow:
+    0 0 15px #ff4ecd,
+    0 0 30px #8b5cf6,
+    0 0 50px #00eaff;
+}
+
+
+/* =====================================================
+   HERO IMAGE CONTAINER
+===================================================== */
+
+.imagecontainerbar {
+  position: fixed;
+
+  background-color: #000000;
+
+  height: 400px;
+
+  position: absolute;
+
+  left: 310px;
+
+  top: 110px;
+
+  width: calc(100% - 350px);
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  border:
+    1px solid rgba(0, 234, 255, 0.15);
+
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.5);
+
+  z-index: 2;
+}
+
+.imagecontainerbar img {
+  width: 100%;
+
+  height: 500px;
+
+  object-fit: cover;
+
+  filter:
+    brightness(50%)
+    saturate(1.35)
+    contrast(1.05);
+
+  transition: 0.6s ease;
+}
+
+.imagecontainerbar:hover img {
+  filter:
+    brightness(62%)
+    saturate(1.55)
+    contrast(1.08);
+
+  transform: scale(1.025);
+}
+
+
+/* =====================================================
+   HERO TITLE
+===================================================== */
+
+.imagecontainerbar h1 {
+  position: absolute;
+
+  top: 80px;
+
+  left: 60px;
+
+  font-size: 50px;
+
+  font-weight: 900;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ffffff,
+      #00eaff,
+      #8b5cf6,
+      #ff4ecd
+    );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  filter:
+    drop-shadow(0 0 10px rgba(0, 234, 255, 0.45));
+
+  transition: 0.4s;
+}
+
+.imagecontainerbar h1:hover {
+  filter:
+    drop-shadow(0 0 15px #00eaff)
+    drop-shadow(0 0 30px rgba(255, 78, 205, 0.5));
+}
+
+
+/* =====================================================
+   HERO PARAGRAPH
+===================================================== */
+
+.imagecontainerbar p {
+  position: absolute;
+
+  top: 160px;
+
+  left: 60px;
+
+  font-size: 20px;
+
+  color: #eeeeff;
+
+  margin-top: 5px;
+
+  text-shadow:
+    0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+
+/* =====================================================
+   HERO BUTTON
+===================================================== */
+
+.imagecontainerbar button {
+  position: absolute;
+
+  top: 220px;
+
+  left: 60px;
+
+  padding: 12px 30px;
+
+  border: none;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00eaff,
+      #8b5cf6,
+      #ff4ecd
+    );
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.4s;
+
+  box-shadow:
+    0 0 12px rgba(0, 234, 255, 0.45),
+    0 0 30px rgba(139, 92, 246, 0.3);
+}
+
+.imagecontainerbar button:hover {
+  transform: scale(1.08);
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff4ecd,
+      #8b5cf6,
+      #00eaff
+    );
+
+  box-shadow:
+    0 0 18px #00eaff,
+    0 0 35px #8b5cf6,
+    0 0 45px rgba(255, 78, 205, 0.4);
+}
+
+
+/* =====================================================
+   SONG CONTAINER
+===================================================== */
+
+.imagecontainer {
+  position: absolute;
+
+  top: 530px;
+
+  left: 320px;
+
+  display: flex;
+
+  flex-wrap: wrap;
+
+  gap: 40px;
+
+  /*
+     EXTRA BOTTOM SPACE
+     prevents last cards from being
+     hidden behind music player
+  */
+  padding-bottom: 200px;
+
+  height: calc(100vh - 520px);
+
+  overflow-y: auto;
+
+  overflow-x: hidden;
+
+  z-index: 1;
+}
+
+
+/* =====================================================
+   SONG CONTAINER SCROLLBAR
+===================================================== */
+
+.imagecontainer::-webkit-scrollbar {
+  width: 8px;
+}
+
+.imagecontainer::-webkit-scrollbar-track {
+  background:
+    rgba(255, 255, 255, 0.03);
+
+  border-radius: 20px;
+}
+
+.imagecontainer::-webkit-scrollbar-thumb {
+  background:
+    linear-gradient(
+      180deg,
+      #00eaff,
+      #8b5cf6,
+      #ff4ecd
+    );
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 0 10px rgba(0, 234, 255, 0.5);
+}
+
+.imagecontainer::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(
+      180deg,
+      #ff4ecd,
+      #8b5cf6,
+      #00eaff
+    );
+}
+
+
+/* =====================================================
+   SONG CARD
+===================================================== */
+
+.image-map-method {
+  margin-left: 24px;
+
+  position: relative;
+
+  width: 320px;
+
+  height: 300px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(35, 25, 60, 0.96),
+      rgba(7, 8, 20, 0.98)
+    );
+
+  border-radius: 25px;
+
+  overflow: hidden;
+
+  cursor: pointer;
+
+  transition:
+    0.45s ease;
+
+  border:
+    1px solid rgba(255, 255, 255, 0.08);
+
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.35);
+
+  z-index: 1;
+}
+
+
+/* CARD GLOW */
+
+.image-map-method::before {
+  content: "";
+
+  position: absolute;
+
+  width: 130px;
+
+  height: 130px;
+
+  top: -70px;
+
+  right: -60px;
+
+  background: #ff4ecd;
+
+  filter: blur(70px);
+
+  opacity: 0.22;
+
+  transition: 0.5s;
+}
+
+.image-map-method::after {
+  content: "";
+
+  position: absolute;
+
+  width: 120px;
+
+  height: 120px;
+
+  bottom: -70px;
+
+  left: -50px;
+
+  background: #00eaff;
+
+  filter: blur(70px);
+
+  opacity: 0.15;
+
+  transition: 0.5s;
+}
+
+
+/* CARD HOVER */
+
+.image-map-method:hover {
+  transform:
+    translateY(-8px)
+    scale(1.02);
+
+  border-color:
+    rgba(0, 234, 255, 0.35);
+
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.55),
+    0 0 25px rgba(0, 234, 255, 0.15),
+    0 0 40px rgba(139, 92, 246, 0.1);
+}
+
+.image-map-method:hover::before {
+  opacity: 0.4;
+
+  transform: scale(1.3);
+}
+
+.image-map-method:hover::after {
+  opacity: 0.3;
+}
+
+
+/* =====================================================
+   SONG IMAGE
+===================================================== */
+
+.image-map-method img {
+  width: 350px;
+
+  height: 220px;
+
+  object-fit: contain;
+
+  border-radius: 15px;
+
+  padding: 10px;
+
+  filter:
+    saturate(1.1)
+    brightness(0.9);
+
+  transition:
+    0.5s ease;
+
+  position: relative;
+
+  z-index: 1;
+}
+
+.image-map-method:hover img {
+  transform: scale(1.04);
+
+  filter:
+    saturate(1.3)
+    brightness(1.05);
+}
+
+
+/* =====================================================
+   SONG TEXT
+===================================================== */
+
+.image-map-method p {
+  margin-top: 10px;
+
+  color: #c7c7d8;
+
+  font-size: 14px;
+
+  text-align: center;
+
+  transition: 0.35s;
+
+  position: relative;
+
+  z-index: 2;
+}
+
+.image-map-method:hover p {
+  color: #ffffff;
+
+  text-shadow:
+    0 0 8px rgba(0, 234, 255, 0.35);
+}
+
+
+/* =====================================================
+   PLAY ICON
+===================================================== */
+
+.image-map-method span {
+  position: absolute;
+
+  right: 20px;
+
+  bottom: 88px;
+
+  font-size: 40px;
+
+  color: #ffffff;
+
+  z-index: 3;
+
+  transition: 0.35s;
+
+  filter:
+    drop-shadow(0 0 8px #00eaff);
+}
+
+.image-map-method:hover span {
+  color: #ff4ecd;
+
+  transform:
+    scale(1.15)
+    rotate(5deg);
+
+  filter:
+    drop-shadow(0 0 8px #ff4ecd)
+    drop-shadow(0 0 18px #8b5cf6);
+}
+
+
+/* =====================================================
+   BOTTOM MUSIC PLAYER
+===================================================== */
+
+.playersimbol {
+  width: calc(100% - 260px);
+
+  position: fixed;
+
+  bottom: 0;
+
+  left: 260px;
+
+  /*
+     SOLID BACKGROUND
+     prevents songs showing behind player
+  */
+
+  background:
+    linear-gradient(
+      90deg,
+      #080716 0%,
+      #11091f 45%,
+      #071722 100%
+    );
+
+  border-top:
+    1px solid rgba(0, 234, 255, 0.18);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 20px;
+
+  gap: 35px;
+
+  /*
+     IMPORTANT
+     keeps player above all cards
+  */
+
+  z-index: 9999;
+
+  box-shadow:
+    0 -15px 35px rgba(0, 0, 0, 0.8),
+    0 -5px 20px rgba(0, 234, 255, 0.08);
+}
+
+
+/* =====================================================
+   RANGE
+===================================================== */
+
+.playersimbol input[type="range"] {
+  width: 500px;
+
+  height: 6px;
+
+  cursor: pointer;
+
+  accent-color: #a855f7;
+
+  box-shadow: none;
+}
+
+
+/* =====================================================
+   PLAYER ICONS
+===================================================== */
+
+.playersimbol i {
+  cursor: pointer;
+
+  transition: 0.3s;
+}
+
+.control-icon {
+  font-size: 28px;
+
+  color: #aaaabd;
+
+  transition: 0.3s;
+}
+
+.control-icon:hover {
+  color: #00eaff;
+
+  transform: scale(1.15);
+
+  filter:
+    drop-shadow(0 0 8px #00eaff);
+}
+
+
+/* =====================================================
+   PLAY BUTTON
+===================================================== */
+
+.play-icon {
+  font-size: 50px;
+
+  color: #ff4ecd;
+
+  filter:
+    drop-shadow(0 0 10px #ff4ecd);
+
+  transition: 0.35s;
+}
+
+.play-icon:hover {
+  transform: scale(1.12);
+
+  color: #00eaff;
+
+  filter:
+    drop-shadow(0 0 12px #00eaff)
+    drop-shadow(0 0 25px #8b5cf6);
+}
+
+
+/* =====================================================
+   SONG NAME
+===================================================== */
+
+.song-names {
+  color: #00eaff;
+
+  text-shadow:
+    0 0 8px rgba(0, 234, 255, 0.3);
+
+  transition: 0.3s;
+}
+
+.song-names:hover {
+  color: #ff4ecd;
+
+  text-shadow:
+    0 0 10px rgba(255, 78, 205, 0.6);
+}
+
+
+/* =====================================================
+   ADD SONG BUTTON
+===================================================== */
+
+.addsongbutton {
+  position: fixed;
+
+  left: 290px;
+
+  padding: 25px;
+
+  z-index: 5000;
+}
+
+.addsongbutton button {
+  padding: 12px 14px;
+
+  border: none;
+
+  border-radius: 30px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #ff9d00,
+      #ff4ecd
+    );
+
+  color: white;
+
+  font-size: 18px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: 0.4s;
+
+  box-shadow:
+    0 0 12px rgba(255, 157, 0, 0.4),
+    0 0 30px rgba(255, 78, 205, 0.25);
+}
+
+.addsongbutton button:hover {
+  transform: scale(1.08);
+
+  background:
+    linear-gradient(
+      90deg,
+      #00eaff,
+      #8b5cf6,
+      #ff4ecd
+    );
+
+  box-shadow:
+    0 0 18px #00eaff,
+    0 0 35px #8b5cf6,
+    0 0 45px rgba(255, 78, 205, 0.4);
+}
+
+
+/* =====================================================
+   ADD SONG INPUT
+===================================================== */
+
+.addsongs-input {
+  position: fixed;
+
+  left: 820px;
+
+  top: 210px;
+
+  text-align: center;
+
+  display: flex;
+
+  flex-direction: row;
+
+  gap: 10px;
+}
+
+
+/* =====================================================
+   POPUP
+===================================================== */
+
+.popup-container {
+  width: 100%;
+
+  height: 100vh;
+
+  position: fixed;
+
+  top: 0;
+
+  left: 0;
+
+  background:
+    rgba(3, 2, 15, 0.78);
+
+  backdrop-filter: blur(8px);
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  z-index: 99999;
+}
+
+
+/* =====================================================
+   POPUP BOX
+===================================================== */
+
+.popup-box {
+  width: 350px;
+
+  background:
+    linear-gradient(
+      145deg,
+      #21183b,
+      #0b0b18
+    );
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+
+  border:
+    1px solid rgba(139, 92, 246, 0.25);
+
+  box-shadow:
+    0 0 20px rgba(0, 234, 255, 0.15),
+    0 0 45px rgba(139, 92, 246, 0.2);
+}
+
+
+/* =====================================================
+   POPUP TITLE
+===================================================== */
+
+.popup-box h2 {
+  color: white;
+
+  text-align: center;
+
+  background:
+    linear-gradient(
+      90deg,
+      #00eaff,
+      #8b5cf6,
+      #ff4ecd
+    );
+
+  -webkit-background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+}
+
+
+/* =====================================================
+   POPUP INPUT
+===================================================== */
+
+.popup-box input {
+  padding: 10px 20px;
+
+  border:
+    1px solid rgba(0, 234, 255, 0.2);
+
+  border-radius: 10px;
+
+  cursor: pointer;
+
+  font-weight: bold;
+
+  background:
+    rgba(0, 0, 0, 0.45);
+
+  color: white;
+
+  outline: none;
+
+  transition: 0.3s;
+}
+
+.popup-box input:hover {
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 0 10px rgba(139, 92, 246, 0.2);
+}
+
+.popup-box input:focus {
+  border-color: #00eaff;
+
+  box-shadow:
+    0 0 15px rgba(0, 234, 255, 0.2);
 }
